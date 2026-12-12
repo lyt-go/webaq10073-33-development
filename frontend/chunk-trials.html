@@ -33,6 +33,49 @@
         <p id="trial-status" role="status"></p>
         <div id="trial-result" aria-live="polite"></div>
       </section>
+      <section aria-labelledby="locate-title">
+        <h2 id="locate-title">按实际资源定位试测</h2>
+        <form id="locate">
+          <label>实际资源 <select name="resource" required></select></label>
+          <label>匹配方式
+            <select name="mode">
+              <option value="includes">包含该资源传输的轮次</option>
+              <option value="only">只含该资源传输的轮次</option>
+            </select>
+          </label>
+          <button type="submit">查找试测</button>
+        </form>
+        <p id="locate-status" role="status"></p>
+        <div id="locate-result" aria-live="polite"></div>
+      </section>
+      <section aria-labelledby="claims-title">
+        <h2 id="claims-title">回执复核领取</h2>
+        <p><label>传输预算（字节） <input id="claim-budget" type="number" min="0" max="10000000" value="24000"></label></p>
+        <p id="claims-status" role="status"></p>
+        <ul id="claim-list"></ul>
+      </section>
+      <section aria-labelledby="maintain-title">
+        <h2 id="maintain-title">补正与撤回</h2>
+        <form id="correct">
+          <label>本地试测 <select name="run" required></select></label>
+          <label>资源路径 <input name="url" required placeholder="/chunk-trials/handover-en.json" maxlength="200"></label>
+          <label>开始 ms <input name="start" type="number" min="0" step="0.1" required></label>
+          <label>结束 ms <input name="finish" type="number" min="0" step="0.1" required></label>
+          <label>传输 B <input name="transferBytes" type="number" min="0" step="1" required></label>
+          <label>响应体 B <input name="encodedBytes" type="number" min="0" step="1" required></label>
+          <label>补正说明 <input name="note" maxlength="60" placeholder="迟到的真实请求"></label>
+          <button type="submit">补正记录</button>
+        </form>
+        <p id="correct-status" role="status"></p>
+        <form id="withdraw">
+          <label>本地试测 <select name="run" required></select></label>
+          <label>传输依据 <select name="resource" required></select></label>
+          <label>实际归属试测 <select name="actualRun" required></select></label>
+          <label>撤回说明 <input name="note" maxlength="60" placeholder="该响应实际属于另一次试测"></label>
+          <button type="submit">撤回依据</button>
+        </form>
+        <p id="withdraw-status" role="status"></p>
+      </section>
       <section aria-labelledby="receipts-title">
         <h2 id="receipts-title">签发试测回执</h2>
         <form id="acceptance">
@@ -42,6 +85,7 @@
         </form>
         <p id="acceptance-status" role="status"></p>
         <button id="export" type="button" disabled>下载试测回执</button>
+        <ul id="receipt-list"></ul>
       </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>

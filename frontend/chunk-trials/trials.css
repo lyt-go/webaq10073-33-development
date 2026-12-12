@@ -12,3 +12,9 @@ button { background: #164d3b; color: white; cursor: pointer; }
 button:disabled { background: #52615d; cursor: default; }
 ul { margin: .5rem 0 0; }
 output { font-weight: 600; }
+#claim-list { list-style: none; padding: 0; }
+.locate-run, .claim { border-top: 1px solid #ccdad3; margin-top: .75rem; padding-top: .75rem; }
+.claim .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+button.secondary { background: #52615d; }
+.muted { color: #52615d; }
+.withdrawn { text-decoration: line-through; }
